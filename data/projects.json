@@ -2,7 +2,7 @@
   {
     "id": "ansimi-shelter",
     "year": "2024–2026",
-    "status": "Field Research · Active",
+    "status": "Field Research",
     "category": "civic",
     "category_kr": "시빅 · 재난",
     "category_en": "Civic · Disaster",
@@ -10,7 +10,6 @@
     "title_en": "Ansimi — Inclusive Disaster Preparedness & Shelter Research",
     "summary_kr": "코드포코리아(Code for Korea) 시빅해킹 활동의 일환으로, 평균적 시민이 아닌 장애·돌봄·반려동물·비모국어 등 취약 조건을 기준으로 공공 대피소 데이터와 재난가방 워크숍을 재설계한 참여 연구.",
     "summary_en": "A participatory civic-tech study with Code for Korea auditing public shelter datasets and co-designing disaster preparedness workshops centered on vulnerable conditions—mobility, caregiving, companion animals, and language.",
-    "tags": ["Civic UXR", "Participatory Design", "Disaster Data", "Code for Korea"],
     "links": []
   },
   {
@@ -22,9 +21,8 @@
     "category_en": "Civic · Open Data",
     "title_kr": "CDAP — 재난 대피소 공공데이터 시민 검증 플랫폼",
     "title_en": "CDAP — Civic Data Audit Platform for Disaster Shelters",
-    "summary_kr": "행정안전부 통합대피소 API(DSSP-IF-10941)의 결측치와 현장 불일치를 시민이 직접 걷고 검증해 살아있는 데이터 커먼즈로 갱신하는 풀스택 감사 프로토타입.",
-    "summary_en": "An AI-assisted citizen audit prototype that surfaces missing accessibility metadata in Korea's national shelter API and invites citizens to verify physical shelter conditions.",
-    "tags": ["Open Data Audit", "Data Commons", "Next.js", "PostGIS"],
+    "summary_kr": "행정안전부 통합대피소 API(DSSP-IF-10941)의 결측치와 현장 불일치를 시민이 직접 걷고 검증해 살아있는 데이터 커먼즈로 갱신하는 감사 프로토타입.",
+    "summary_en": "A citizen audit prototype that surfaces missing accessibility metadata in Korea's national shelter API and invites citizens to verify physical shelter conditions.",
     "links": []
   },
   {
@@ -38,7 +36,6 @@
     "title_en": "Golden Time 7 Minutes — Urban Disaster Survival Simulator",
     "summary_kr": "정보의 '존재'가 아니라 위기 순간 '지금 해야 할 행동'을 감각적으로 체감하게 만드는 인터랙티브 재난 의사결정 시뮬레이터.",
     "summary_en": "An interactive crisis-decision simulator exploring the gap between static emergency manuals and embodied, time-pressured decision-making during urban disasters.",
-    "tags": ["Crisis Informatics", "Interactive Simulation", "Civic UX"],
     "links": []
   },
   {
@@ -52,7 +49,6 @@
     "title_en": "Teheran-ro Forest Walk AR — 100 Years Without Concrete",
     "summary_kr": "강남 테헤란로의 빌딩과 아스팔트를 지우고, 실제 공공 가로수 수종 데이터만을 남겼을 때 인간 개입 없이 0년부터 100년까지 숲이 어떻게 번성하는지 상상하는 사변적 AR 프로토타입.",
     "summary_en": "A speculative WebAR prototype erasing concrete and skyscrapers along Seoul's Teheran-ro to simulate 100 years of unassisted ecological succession from real municipal street-tree data.",
-    "tags": ["More-than-Human", "Unmaking", "WebAR", "Urban Forestry"],
     "links": [
       { "label": "GitHub", "url": "https://github.com/geunhee-mit/forest-walk-ar" }
     ]
@@ -68,7 +64,6 @@
     "title_en": "Percent-for-Art Audit AR — Mandatory Public Sculptures",
     "summary_kr": "한국의 건축물 미술작품 1% 의무 설치 제도가 대형 빌딩 앞 사유지에 만들어낸 공공조형물의 예산·소유·공공성을 거리에서 직접 감사하는 도감형 AR 실험.",
     "summary_en": "A street-level civic audit experiment examining Korea's mandatory 1% Percent-for-Art law—revealing budgets, placement, and the ambiguous boundary between public art and private real estate.",
-    "tags": ["Urban Commons", "Public Art", "Civic Audit", "AR"],
     "links": [
       { "label": "GitHub", "url": "https://github.com/geunhee-mit/percent-art-ar" }
     ]
@@ -84,42 +79,7 @@
     "title_en": "EAU DE CHAIR — Synesthetic Speculations on the Abject",
     "summary_kr": "청결·무취·시각 중심의 디지털 인터페이스가 배제해 온 불쾌(Abject), 유기적 물질성, 공간의 냄새와 생명력을 신유물론·에코페미니즘 관점에서 탐색하는 웹 아트 실험.",
     "summary_en": "An experimental web-art piece confronting the sanitized, deodorized aesthetics of digital interfaces through feminist new materialism, abjection, and olfactory-spatial imagination.",
-    "tags": ["Sensuous Knowing", "Abject Art", "New Materialism", "Ecofeminism"],
     "links": []
-  },
-  {
-    "id": "quiet-research-salon",
-    "year": "2026",
-    "status": "Live Tool",
-    "category": "tools",
-    "category_kr": "지식 커먼즈 · 도구",
-    "category_en": "Knowledge Commons · Tool",
-    "title_kr": "고요한 연구 살롱 — 비판 생태·커먼즈·시빅 HCI 자동 다이제스트",
-    "title_en": "Quiet Research Salon — Automated Critical Research Digest",
-    "summary_kr": "OpenAlex·arXiv·국제 저널에서 커먼즈·STS·농생태·에코페미니즘 최신 논문을 매일 수집하고 AI 3단 학술 요약과 학회 투고 캘린더를 제공하는 운영비 0원 지식 인프라.",
-    "summary_en": "A zero-cost automated scholarly curation and archive platform tracking daily papers across Commons, STS, Agroecology, and Civic HCI, complete with an academic CFP calendar.",
-    "tags": ["Knowledge Commons", "OpenAlex", "AI Curation", "Live"],
-    "links": [
-      { "label": "Live Site", "url": "https://bi0philia.github.io/d-digest/" },
-      { "label": "GitHub", "url": "https://github.com/bi0philia/d-digest" }
-    ]
-  },
-  {
-    "id": "knou-studylab",
-    "year": "2026",
-    "status": "Live Tool",
-    "category": "ecology",
-    "category_kr": "생태 학습 · 도구",
-    "category_en": "Agroecology · Learning Tool",
-    "title_kr": "KNOU StudyLab v2 — 농학·보건환경 복수전공 학습 & 학사 허브",
-    "title_en": "KNOU StudyLab v2 — Agroecology & Environmental Health Hub",
-    "summary_kr": "이론에서 손에 흙을 묻히는 실천으로 나아가기 위해 직접 구축한 방송대 농학·보건환경안전학 복수전공 기출 1,551문항·식물도감·학사 플래너 웹앱.",
-    "summary_en": "A self-built study and academic planning web app supporting a dual degree in Agricultural Science and Environmental Health—integrating 1,551 practice items, botanical plates, and curriculum tracking.",
-    "tags": ["Agroecology", "Environmental Health", "Self-Built Tool", "Live"],
-    "links": [
-      { "label": "Live Site", "url": "https://bi0philia.github.io/knou/" },
-      { "label": "GitHub", "url": "https://github.com/bi0philia/knou" }
-    ]
   },
   {
     "id": "dear-charlie-vernacular",
@@ -132,7 +92,6 @@
     "title_en": "VERNACULAR & Dear Charlie — Urban Traces & River Light",
     "summary_kr": "이름 없는 사람들이 도시에 남긴 비공식 인터페이스(VERNACULAR)와 보스턴 찰스강의 계절·빛·새 발자국을 기록한 시각 아카이브(Dear Charlie).",
     "summary_en": "Visual archives documenting anonymous everyday urban interfaces in Seoul (VERNACULAR) and seasonal light, ice, and bird tracks along Boston's Charles River (Dear Charlie).",
-    "tags": ["Vernacular Design", "Photography", "Non-human Gaze", "MIT LCAU"],
     "links": []
   }
 ]
