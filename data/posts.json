@@ -1,0 +1,38 @@
+[
+  {
+    "id": "01-missing-shelter-data",
+    "date": "2026-12-16",
+    "category_kr": "시빅 데이터 · 돌봄",
+    "category_en": "Civic Data · Care",
+    "title_kr": "열려 있지만 비어 있는 지도: 재난 공공데이터의 결측치와 돌봄의 스키마",
+    "title_en": "Open Yet Empty Maps: Data Voids in Disaster Infrastructure",
+    "excerpt_kr": "공공데이터 포털에 수만 개의 대피소 좌표가 열려 있는데, 왜 취약계층은 여전히 갈 곳을 찾지 못할까. '개방'을 넘어 '돌봄의 스키마'를 다시 쓰는 사변적 노트.",
+    "excerpt_en": "Thousands of shelter coordinates are open by law, yet vulnerable bodies still vanish from the map. Notes on moving beyond open data toward a counter-schema of care.",
+    "reading_time": "4 min",
+    "file": "posts/01-missing-shelter-data.md"
+  },
+  {
+    "id": "02-unmaking-concrete-teheran",
+    "date": "2026-12-10",
+    "category_kr": "생태 · 사변적 디자인",
+    "category_en": "Ecology · Speculative Design",
+    "title_kr": "콘크리트를 지우는 상상: 테헤란로 가로수와 100년의 비인간 시간",
+    "title_en": "Unmaking Concrete: Street Trees and 100 Years of More-than-Human Time",
+    "excerpt_kr": "빌딩과 아스팔트를 지우고 가로수 공공데이터만 남긴다면 서울은 어떤 숲이 될까. 효율의 대시보드를 비인간 시간성의 감각 도구로 전복하며 겪은 고민.",
+    "excerpt_en": "What if we erased asphalt and skyscrapers, leaving only municipal street-tree coordinates? Reflections on turning administrative urban data into a lens for non-human temporality.",
+    "reading_time": "4 min",
+    "file": "posts/02-unmaking-concrete-teheran.md"
+  },
+  {
+    "id": "03-quiet-commons-manifesto",
+    "date": "2026-12-01",
+    "category_kr": "커먼즈 · 연구실 노트",
+    "category_en": "Commons · Lab Note",
+    "title_kr": "고요한 커먼즈: 혼자 있는 침묵과 느린 연대 사이의 작은 연구실",
+    "title_en": "Goyo Commons: A Small Lab Between Solitude and Slow Solidarity",
+    "excerpt_kr": "혼자 있는 고요함을 사랑하는 사람이 어떻게 공동체와 공생을 연구할 수 있을까. 한옥의 툇마루처럼 적절한 거리두기와 열린 연결이 공존하는 독립 연구실 선언.",
+    "excerpt_en": "How does someone who cherishes solitude build work for community and symbiosis? Founding notes for an independent civic and ecological research lab.",
+    "reading_time": "3 min",
+    "file": "posts/03-quiet-commons-manifesto.md"
+  }
+]

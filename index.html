@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goyo Commons — Independent Civic &amp; Ecological Research Lab</title>
+  <meta name="description" content="Goyo Commons (고요 커먼즈) — Independent Civic UXR, Open Data Commons, and Ecological Design Research Lab based in Seoul.">
+
+  <!-- Fonts: Newsreader, Noto Serif KR, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & Marked.js & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', '"Noto Serif KR"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            hanji: {
+              50: '#FAF8F4',
+              100: '#F3EFE7',
+              200: '#E6E0D4',
+              300: '#D2C9B8',
+            },
+            soil: {
+              600: '#615B52',
+              700: '#454039',
+              800: '#2E2B27',
+              900: '#1E1C19',
+            },
+            moss: {
+              50: '#F2F5F2',
+              100: '#E3EAE4',
+              700: '#475B4B',
+              800: '#344437',
+            },
+            river: {
+              500: '#6B7B85',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF8F4;
+      color: #22201D;
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .editorial-serif {
+      font-family: 'Newsreader', 'Noto Serif KR', serif;
+      letter-spacing: -0.015em;
+    }
+    .hairline {
+      border-color: rgba(34, 32, 29, 0.10);
+    }
+    .hairline-strong {
+      border-color: rgba(34, 32, 29, 0.22);
+    }
+    /* Diffused Bleeding Light subtle backdrop */
+    .ambient-light {
+      background:
+        radial-gradient(60% 45% at 15% 10%, rgba(107, 123, 133, 0.08), transparent 70%),
+        radial-gradient(50% 45% at 85% 20%, rgba(71, 91, 75, 0.07), transparent 70%);
+    }
+    /* Markdown Editorial Prose */
+    .prose-goyo h1 {
+      font-family: 'Newsreader', 'Noto Serif KR', serif;
+      font-size: 1.75rem;
+      line-height: 1.35;
+      font-weight: 500;
+      color: #1E1C19;
+      margin-bottom: 1.5rem;
+    }
+    .prose-goyo h2, .prose-goyo h3 {
+      font-family: 'Newsreader', 'Noto Serif KR', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #1E1C19;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .prose-goyo p {
+      font-size: 0.98rem;
+      line-height: 1.9;
+      color: #2E2B27;
+      margin-bottom: 1.15rem;
+    }
+    .prose-goyo ul, .prose-goyo ol {
+      margin: 1rem 0 1.25rem 1.25rem;
+      color: #2E2B27;
+      line-height: 1.85;
+      font-size: 0.95rem;
+    }
+    .prose-goyo ul { list-style-type: disc; }
+    .prose-goyo ol { list-style-type: decimal; }
+    .prose-goyo li { margin-bottom: 0.4rem; }
+    .prose-goyo blockquote {
+      border-left: 2px solid #475B4B;
+      padding-left: 1.1rem;
+      margin: 1.5rem 0;
+      color: #454039;
+      font-family: 'Newsreader', 'Noto Serif KR', serif;
+      font-style: italic;
+    }
+    .prose-goyo hr {
+      border: 0;
+      border-top: 1px solid rgba(34, 32, 29, 0.12);
+      margin: 2rem 0;
+    }
+    .prose-goyo code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: #F3EFE7;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="ambient-light min-h-screen selection:bg-moss-100 selection:text-soil-900">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-hanji-50/90 backdrop-blur-md border-b hairline">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-baseline gap-2.5 group">
+        <span class="editorial-serif text-lg sm:text-xl font-medium text-soil-900 tracking-tight">Goyo Commons</span>
+        <span class="hidden sm:inline text-[11px] font-mono text-soil-600">고요 커먼즈</span>
+      </a>
+
+      <div class="flex items-center gap-5 sm:gap-7">
+        <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-[13px] text-soil-600">
+          <a href="#works" class="hover:text-soil-900 transition" data-i18n="nav_works">Works</a>
+          <a href="#editorial" class="hover:text-soil-900 transition" data-i18n="nav_editorial">Editorial</a>
+          <a href="#about" class="hover:text-soil-900 transition" data-i18n="nav_about">About</a>
+        </nav>
+
+        <button id="langToggle" type="button" class="px-2.5 py-1 rounded-full border hairline text-[11px] font-mono text-soil-700 hover:border-soil-700 hover:text-soil-900 transition" title="Switch Language">
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-6 sm:px-8">
+
+    <!-- ==================== HERO / MANIFESTO ==================== -->
+    <section class="pt-20 pb-20 sm:pt-28 sm:pb-24 border-b hairline">
+      <div class="max-w-3xl space-y-7">
+        <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-moss-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-moss-700"></span>
+          <span data-i18n="hero_eyebrow">Independent Civic &amp; Ecological Research Lab · Seoul</span>
+        </div>
+
+        <h1 class="editorial-serif text-3xl sm:text-5xl font-normal text-soil-900 leading-[1.28] sm:leading-[1.22]" data-i18n="hero_title">
+          모든 생명의 공생을 향해,<br>조용히 듣고 직접 짓는 연구실.
+        </h1>
+
+        <p class="text-sm sm:text-base text-soil-600 leading-[1.85] max-w-2xl" data-i18n="hero_desc">
+          Goyo Commons(고요 커먼즈)는 취약계층 중심의 시빅 UX 리서치, 공공데이터 감사, 다종 공생과 농생태학, 그리고 사변적 디자인 실천을 잇는 독립 연구실입니다. 이론을 수집하는 데 머물지 않고, 현장의 목소리와 공공데이터를 작은 도구와 에디토리얼로 엮어 공유합니다.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3 text-xs">
+          <a href="#works" class="px-4 py-2.5 rounded-full bg-soil-900 text-hanji-50 font-medium hover:bg-soil-800 transition inline-flex items-center gap-1.5">
+            <span data-i18n="hero_cta_works">아카이브 둘러보기</span>
+            <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+          </a>
+          <a href="#editorial" class="px-4 py-2.5 rounded-full border hairline-strong text-soil-800 hover:bg-hanji-100 transition inline-flex items-center gap-1.5">
+            <span data-i18n="hero_cta_editorial">사변적 에디토리얼 읽기</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKS / PORTFOLIO ==================== -->
+    <section id="works" class="py-16 sm:py-24 border-b hairline space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+        <div class="space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-river-500">01 / Selected Works &amp; Prototypes</div>
+          <h2 class="editorial-serif text-2xl sm:text-3xl font-normal text-soil-900" data-i18n="works_heading">연구와 작업 아카이브</h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button class="work-filter px-3 py-1.5 rounded-full bg-soil-900 text-hanji-50 transition" data-cat="all" data-i18n="filter_all">전체</button>
+          <button class="work-filter px-3 py-1.5 rounded-full border hairline text-soil-600 hover:text-soil-900 hover:bg-hanji-100 transition" data-cat="civic" data-i18n="filter_civic">시빅·공공</button>
+          <button class="work-filter px-3 py-1.5 rounded-full border hairline text-soil-600 hover:text-soil-900 hover:bg-hanji-100 transition" data-cat="ecology" data-i18n="filter_ecology">생태·농학</button>
+          <button class="work-filter px-3 py-1.5 rounded-full border hairline text-soil-600 hover:text-soil-900 hover:bg-hanji-100 transition" data-cat="art" data-i18n="filter_art">예술·관찰</button>
+          <button class="work-filter px-3 py-1.5 rounded-full border hairline text-soil-600 hover:text-soil-900 hover:bg-hanji-100 transition" data-cat="tools" data-i18n="filter_tools">지식도구</button>
+        </div>
+      </div>
+
+      <div id="worksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Injected from data/projects.json -->
+      </div>
+    </section>
+
+    <!-- ==================== SPECULATIVE EDITORIAL / BLOG ==================== -->
+    <section id="editorial" class="py-16 sm:py-24 border-b hairline space-y-10">
+      <div class="space-y-2 max-w-2xl">
+        <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-moss-700">02 / Speculative Editorial &amp; Field Notes</div>
+        <h2 class="editorial-serif text-2xl sm:text-3xl font-normal text-soil-900" data-i18n="editorial_heading">사변적 노트와 에디토리얼</h2>
+        <p class="text-xs sm:text-sm text-soil-600 leading-relaxed" data-i18n="editorial_sub">
+          공공데이터의 결측치, 비인간 생명의 시간성, 실패한 프로토타입과 느린 커먼즈에 대한 사유를 마크다운 에세이로 기록합니다.
+        </p>
+      </div>
+
+      <div id="postsList" class="divide-y hairline border-t border-b hairline">
+        <!-- Injected from data/posts.json -->
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT & AFFILIATION ==================== -->
+    <section id="about" class="py-16 sm:py-24 space-y-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-river-500">03 / About &amp; Affiliation</div>
+          <h2 class="editorial-serif text-2xl sm:text-3xl font-normal text-soil-900" data-i18n="about_heading">연구실 소개</h2>
+          <p class="text-xs sm:text-sm text-soil-600 leading-[1.85]" data-i18n="about_lead">
+            Goyo Commons는 서울을 기반으로 활동하는 독립 연구자·UX 리서처 이근희(Geunhee Lee)의 개인 연구 스튜디오입니다. 대기업·기관의 논리를 넘어 가장 취약한 존재와 비인간 생명을 기준으로 기술과 공공 인프라를 다시 질문합니다.
+          </p>
+        </div>
+
+        <div class="md:col-span-7 space-y-8">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="p-4 rounded-xl bg-white/70 border hairline space-y-1.5">
+              <div class="text-[11px] font-mono text-moss-700">01</div>
+              <h3 class="editorial-serif text-sm font-medium text-soil-900" data-i18n="pillar1_t">취약성 기준 리서치</h3>
+              <p class="text-xs text-soil-600 leading-relaxed" data-i18n="pillar1_d">평균적 사용자가 아니라 장애·돌봄·언어·반려동물 등 취약 조건에서 공공서비스를 재설계합니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/70 border hairline space-y-1.5">
+              <div class="text-[11px] font-mono text-moss-700">02</div>
+              <h3 class="editorial-serif text-sm font-medium text-soil-900" data-i18n="pillar2_t">생태·다종 공생</h3>
+              <p class="text-xs text-soil-600 leading-relaxed" data-i18n="pillar2_d">농생태학·환경보건 학습과 도시 자연 데이터를 결합해 비인간 생명과의 공생을 탐구합니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/70 border hairline space-y-1.5">
+              <div class="text-[11px] font-mono text-moss-700">03</div>
+              <h3 class="editorial-serif text-sm font-medium text-soil-900" data-i18n="pillar3_t">열린 커먼즈 제작</h3>
+              <p class="text-xs text-soil-600 leading-relaxed" data-i18n="pillar3_d">공공데이터 감사 도구, 시뮬레이터, 오픈 아카이브를 직접 구현하고 투명하게 공유합니다.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-hanji-100/80 border hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-soil-600">Academic Affiliation</div>
+              <div class="font-mono text-xs sm:text-sm text-soil-900">Goyo Commons, Seoul, South Korea</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <a href="https://github.com/bi0philia" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-soil-700 hover:text-soil-900 underline underline-offset-4">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://bi0philia.github.io/d-digest/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-soil-700 hover:text-soil-900 underline underline-offset-4">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span>Research Salon</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t hairline py-10 text-xs text-soil-600">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="editorial-serif text-soil-700">Goyo Commons · Quiet Civic &amp; Ecological Research</p>
+      <p class="font-mono text-[11px] text-soil-600">© 2026 Goyo Commons · Open Knowledge &amp; Commons</p>
+    </div>
+  </footer>
+
+  <!-- ==================== EDITORIAL READER MODAL ==================== -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-soil-900/45 backdrop-blur-xs overflow-y-auto">
+    <div class="min-h-screen px-4 py-8 sm:py-14 flex items-start justify-center">
+      <article class="relative w-full max-w-2xl bg-hanji-50 rounded-2xl border hairline shadow-2xl p-6 sm:p-12 space-y-6">
+        <div class="flex items-center justify-between pb-4 border-b hairline">
+          <div id="readerMeta" class="text-[11px] font-mono text-soil-600"></div>
+          <button id="btnCloseReader" type="button" class="p-1.5 rounded-full hover:bg-hanji-100 text-soil-700 transition" aria-label="Close">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div id="readerBody" class="prose-goyo"></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ==================== APP SCRIPT ==================== -->
+  <script>
+    let lang = 'ko'; // 'ko' | 'en'
+    let activeCat = 'all';
+    let projects = [];
+    let posts = [];
+
+    const I18N = {
+      ko: {
+        nav_works: 'Works',
+        nav_editorial: 'Editorial',
+        nav_about: 'About',
+        hero_eyebrow: 'Independent Civic & Ecological Research Lab · Seoul',
+        hero_title: '모든 생명의 공생을 향해,<br>조용히 듣고 직접 짓는 연구실.',
+        hero_desc: 'Goyo Commons(고요 커먼즈)는 취약계층 중심의 시빅 UX 리서치, 공공데이터 감사, 다종 공생과 농생태학, 그리고 사변적 디자인 실천을 잇는 독립 연구실입니다. 이론을 수집하는 데 머물지 않고, 현장의 목소리와 공공데이터를 작은 도구와 에디토리얼로 엮어 공유합니다.',
+        hero_cta_works: '아카이브 둘러보기',
+        hero_cta_editorial: '사변적 에디토리얼 읽기',
+        works_heading: '연구와 작업 아카이브',
+        filter_all: '전체',
+        filter_civic: '시빅·공공',
+        filter_ecology: '생태·농학',
+        filter_art: '예술·관찰',
+        filter_tools: '지식도구',
+        editorial_heading: '사변적 노트와 에디토리얼',
+        editorial_sub: '공공데이터의 결측치, 비인간 생명의 시간성, 실패한 프로토타입과 느린 커먼즈에 대한 사유를 마크다운 에세이로 기록합니다.',
+        about_heading: '연구실 소개',
+        about_lead: 'Goyo Commons는 서울을 기반으로 활동하는 독립 연구자·UX 리서처 이근희(Geunhee Lee)의 개인 연구 스튜디오입니다. 대기업·기관의 논리를 넘어 가장 취약한 존재와 비인간 생명을 기준으로 기술과 공공 인프라를 다시 질문합니다.',
+        pillar1_t: '취약성 기준 리서치',
+        pillar1_d: '평균적 사용자가 아니라 장애·돌봄·언어·반려동물 등 취약 조건에서 공공서비스를 재설계합니다.',
+        pillar2_t: '생태·다종 공생',
+        pillar2_d: '농생태학·환경보건 학습과 도시 자연 데이터를 결합해 비인간 생명과의 공생을 탐구합니다.',
+        pillar3_t: '열린 커먼즈 제작',
+        pillar3_d: '공공데이터 감사 도구, 시뮬레이터, 오픈 아카이브를 직접 구현하고 투명하게 공유합니다.',
+        read_more: '읽기'
+      },
+      en: {
+        nav_works: 'Works',
+        nav_editorial: 'Editorial',
+        nav_about: 'About',
+        hero_eyebrow: 'Independent Civic & Ecological Research Lab · Seoul',
+        hero_title: 'Listening quietly, building for<br>multispecies &amp; civic symbiosis.',
+        hero_desc: 'Goyo Commons is an independent research lab bridging inclusive civic UX research, public data auditing, agroecology, and speculative design. Rather than staying at theoretical collection, we translate field voices and open data into public prototypes and critical editorials.',
+        hero_cta_works: 'Explore Works',
+        hero_cta_editorial: 'Read Editorials',
+        works_heading: 'Selected Works & Prototypes',
+        filter_all: 'All',
+        filter_civic: 'Civic',
+        filter_ecology: 'Ecology',
+        filter_art: 'Art & Observation',
+        filter_tools: 'Tools',
+        editorial_heading: 'Speculative Editorial & Field Notes',
+        editorial_sub: 'Essays and field notes on open-data voids, more-than-human temporality, imperfect prototypes, and slow digital commons.',
+        about_heading: 'About the Lab',
+        about_lead: 'Founded by Geunhee Lee in Seoul, Goyo Commons is an independent research studio re-examining digital systems and public infrastructure from the standpoint of vulnerable bodies and non-human life.',
+        pillar1_t: 'Inclusion-First Research',
+        pillar1_d: 'Designing public services from vulnerable conditions—mobility, caregiving, language, and companion animals—rather than average personas.',
+        pillar2_t: 'Ecological Symbiosis',
+        pillar2_d: 'Combining agroecology, environmental health, and urban ecological datasets to sense more-than-human lifeworlds.',
+        pillar3_t: 'Open Commons Making',
+        pillar3_d: 'Prototyping open-data audit platforms, interactive simulations, and free scholarly archives as shared commons.',
+        read_more: 'Read'
+      }
+    };
+
+    function applyI18n() {
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.getElementById('langToggle').textContent = lang === 'ko' ? 'EN' : 'KR';
+      renderWorks();
+      renderPosts();
+    }
+
+    function renderWorks() {
+      const grid = document.getElementById('worksGrid');
+      const filtered = activeCat === 'all' ? projects : projects.filter(p => p.category === activeCat);
+      grid.innerHTML = filtered.map(p => {
+        const title = lang === 'ko' ? p.title_kr : p.title_en;
+        const summary = lang === 'ko' ? p.summary_kr : p.summary_en;
+        const cat = lang === 'ko' ? p.category_kr : p.category_en;
+        const linksHtml = (p.links || []).map(l => `
+          <a href="${l.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-medium text-moss-700 hover:text-soil-900 underline underline-offset-4 transition">
+            <span>${l.label}</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        `).join('');
+
+        return `
+          <article class="p-6 rounded-2xl bg-white/85 border hairline hover:border-soil-600/40 transition flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                <span class="text-moss-700">${cat}</span>
+                <span class="text-soil-600">${p.year} · ${p.status}</span>
+              </div>
+              <h3 class="editorial-serif text-lg font-medium text-soil-900 leading-snug">${title}</h3>
+              <p class="text-xs sm:text-[13px] text-soil-600 leading-[1.75]">${summary}</p>
+            </div>
+            <div class="pt-3 border-t hairline flex items-center justify-between gap-3 flex-wrap">
+              <div class="flex flex-wrap gap-1.5">
+                ${(p.tags || []).map(t => `<span class="px-2 py-0.5 rounded-full bg-hanji-100 text-soil-700 text-[10px] font-mono">${t}</span>`).join('')}
+              </div>
+              ${linksHtml ? `<div class="flex items-center gap-3">${linksHtml}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPosts() {
+      const list = document.getElementById('postsList');
+      list.innerHTML = posts.map(post => {
+        const title = lang === 'ko' ? post.title_kr : post.title_en;
+        const excerpt = lang === 'ko' ? post.excerpt_kr : post.excerpt_en;
+        const cat = lang === 'ko' ? post.category_kr : post.category_en;
+        return `
+          <article onclick="openPost('${post.id}')" class="py-7 group cursor-pointer flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 hover:bg-hanji-100/50 -mx-4 px-4 rounded-xl transition">
+            <div class="sm:w-36 shrink-0 font-mono text-[11px] text-soil-600 space-y-1">
+              <div>${post.date}</div>
+              <div class="text-moss-700">${cat}</div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <h3 class="editorial-serif text-lg sm:text-xl font-medium text-soil-900 group-hover:text-moss-700 transition leading-snug">${title}</h3>
+              <p class="text-xs sm:text-[13px] text-soil-600 leading-relaxed">${excerpt}</p>
+            </div>
+            <div class="sm:w-20 shrink-0 text-right text-xs font-mono text-soil-600 group-hover:text-soil-900 flex sm:justify-end items-center gap-1">
+              <span>${I18N[lang].read_more}</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </article>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.openPost = async function(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      const modal = document.getElementById('readerModal');
+      const meta = document.getElementById('readerMeta');
+      const body = document.getElementById('readerBody');
+      meta.textContent = `${post.date} · ${lang === 'ko' ? post.category_kr : post.category_en} · ${post.reading_time}`;
+      body.innerHTML = '<p class="text-xs text-soil-600">Loading...</p>';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      try {
+        const res = await fetch(post.file);
+        const md = await res.text();
+        body.innerHTML = window.marked ? marked.parse(md) : `<pre>${md}</pre>`;
+      } catch (e) {
+        body.innerHTML = '<p class="text-xs text-rose-700">글을 불러오지 못했습니다.</p>';
+      }
+      if (window.lucide) lucide.createIcons();
+    };
+
+    function closeReader() {
+      document.getElementById('readerModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('btnCloseReader').addEventListener('click', closeReader);
+    document.getElementById('readerModal').addEventListener('click', (e) => {
+      if (e.target.id === 'readerModal' || e.target.parentElement?.id === 'readerModal') closeReader();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReader();
+    });
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      lang = lang === 'ko' ? 'en' : 'ko';
+      applyI18n();
+    });
+
+    document.querySelectorAll('.work-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.work-filter').forEach(b => {
+          b.className = 'work-filter px-3 py-1.5 rounded-full border hairline text-soil-600 hover:text-soil-900 hover:bg-hanji-100 transition';
+        });
+        btn.className = 'work-filter px-3 py-1.5 rounded-full bg-soil-900 text-hanji-50 transition';
+        activeCat = btn.dataset.cat;
+        renderWorks();
+      });
+    });
+
+    async function init() {
+      const [pRes, bRes] = await Promise.all([
+        fetch('data/projects.json'),
+        fetch('data/posts.json')
+      ]);
+      if (pRes.ok) projects = await pRes.json();
+      if (bRes.ok) posts = await bRes.json();
+      applyI18n();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    init();
+  </script>
+</body>
+</html>
