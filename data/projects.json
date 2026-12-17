@@ -82,16 +82,50 @@
     "links": []
   },
   {
-    "id": "dear-charlie-vernacular",
-    "year": "2018–2021",
+    "id": "smileyflesh",
+    "year": "2022–2023",
+    "status": "Archive · AI Experiment",
+    "category": "art",
+    "category_kr": "비평 · 시각 아카이브",
+    "category_en": "Critical Archive · GenAI",
+    "title_kr": "smileyflesh — 웃는 육고기 광고의 아이러니와 초기 생성형 AI 실사화",
+    "title_en": "smileyflesh — Cheerful Meat Mascots & Early Generative AI Realism",
+    "summary_kr": "육고기로 소비되는 동물들이 광고물 속에서 옷을 입고 웃거나 엄지를 치켜세우며 자신의 신체를 권하는 기괴한 아이러니를 직접 촬영과 구글 스트리트뷰로 수집하고, 생성형 AI 초기에 이를 실사화해 직면하게 만든 비평 아카이브.",
+    "summary_en": "A critical visual archive collecting street photographs and Google Street View captures of meat-advertisement mascots—animals dressed up, smiling, or giving thumbs-up while offering their own bodies—paired with early generative AI photorealistic renderings.",
+    "links": [
+      { "label": "Instagram", "url": "https://www.instagram.com/smileyflesh/" }
+    ]
+  },
+  {
+    "id": "dear-charlie",
+    "year": "2021",
+    "status": "Archive",
+    "category": "art",
+    "category_kr": "사진 · 영상 · 에세이",
+    "category_en": "Photo · Video · Essay",
+    "title_kr": "Dear Charlie — 보스턴 찰스강과의 대화",
+    "title_en": "Dear Charlie — Dialogue with the Charles River",
+    "summary_kr": "보스턴 찰스강의 계절과 빛, 얼어붙은 수면 위의 새 발자국을 사진·영상·글로 기록하며 도시 삶 속에서 단절된 인간과 자연의 관계를 응시한 시각 에세이 (MIT Sensing Place).",
+    "summary_en": "A visual essay of photos, videos, and writing recording quiet dialogues with Boston's Charles River—tracing seasonal light, ice, and bird footprints to reflect on the fractured bond between urban life and nature (MIT Sensing Place).",
+    "links": [
+      { "label": "Portfolio", "url": "https://leegeunhee.webflow.io/works/dear-charlie" },
+      { "label": "Tumblr", "url": "https://dear-charlie.tumblr.com/" }
+    ]
+  },
+  {
+    "id": "vernacular",
+    "year": "2018–",
     "status": "Archive",
     "category": "art",
     "category_kr": "사진 · 도시 관찰",
     "category_en": "Photography · Vernacular",
-    "title_kr": "VERNACULAR & Dear Charlie — 도시의 흔적과 강물의 빛",
-    "title_en": "VERNACULAR & Dear Charlie — Urban Traces & River Light",
-    "summary_kr": "이름 없는 사람들이 도시에 남긴 비공식 인터페이스(VERNACULAR)와 보스턴 찰스강의 계절·빛·새 발자국을 기록한 시각 아카이브(Dear Charlie).",
-    "summary_en": "Visual archives documenting anonymous everyday urban interfaces in Seoul (VERNACULAR) and seasonal light, ice, and bird tracks along Boston's Charles River (Dear Charlie).",
-    "links": []
+    "title_kr": "VERNACULAR & @lee.thecollector — 비전문가들이 디자인한 도시 풍경",
+    "title_en": "VERNACULAR & @lee.thecollector — Invisible Urban Interactions",
+    "summary_kr": "도시에서 보이지 않는 인터랙션과 비전문가(비디자이너)들이 일상의 필요로 직접 만들어낸 도시의 비공식 디자인 풍경을 포착해 사진으로 기록하는 아카이브.",
+    "summary_en": "A photographic archive capturing invisible everyday interactions and informal urban interfaces improvised by non-designers across the city.",
+    "links": [
+      { "label": "Portfolio", "url": "https://leegeunhee.webflow.io/works/vernacular" },
+      { "label": "Instagram", "url": "https://www.instagram.com/lee.thecollector/" }
+    ]
   }
 ]
