@@ -18,6 +18,8 @@ Neither sealed off like a private room nor exposed like a highway, it is a **sem
 
 1. **Deep Listening**: Starting not from statistical averages, but from vulnerable human conditions and silent non-human lives.
 2. **Evidence & Making**: Moving beyond collecting theory—getting our hands dirty with public data audits, participatory workshops, and small prototypes.
-3. **Open Commons**: Leaving our observations, imperfect prototypes, and speculative notes open so others can read, question, and build upon them.
+3. **Open Commons**: Sharing observations, records of failure, speculative notes, and tools so others can learn from and build on them—with their sources and context intact.
+
+Open sharing does not mean making everything public without qualification. Consent, the locations of vulnerable lives, collaborators’ contributions, and interpretations not yet verified all require care and boundaries. When presenting a team’s plans or meeting records, distinguish material received from others from work personally researched, designed, or built; do not frame an assignment or proposal as a completed contribution.
 
 Not a loud institution, but a quiet study and field workshop—practicing symbiosis slowly, repeatedly, and steadily.
